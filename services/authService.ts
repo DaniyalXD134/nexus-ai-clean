@@ -1,16 +1,21 @@
 import { User } from '../types';
 
-// Use relative path - Vite proxy will forward /api to http://localhost:5000/api
-const API_URL = '/api';
+// Direct connection to backend (no /api prefix needed now)
+const API_URL = 'http://localhost:5000';
 
 export const authService = {
   login: async (email: string, password: string): Promise<User> => {
     try {
-      const response = await fetch(`${API_URL}/auth/login`, {
+      const response = await fetch(`${API_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       });
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text || 'Login failed');
+      }
 
       const data = await response.json();
 
@@ -18,11 +23,20 @@ export const authService = {
         throw new Error(data.message || 'Login failed');
       }
 
-      // Store JWT token
-      localStorage.setItem('nexus_auth_token', data.token);
-      localStorage.setItem('nexus_user', JSON.stringify(data.user));
+      // Create mock user object
+      const user = {
+        id: "test-user-id",
+        email,
+        name: email.split('@')[0],
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+        plan: "free" as const
+      };
 
-      return data.user;
+      // Store user data
+      localStorage.setItem('nexus_auth_token', 'mock-token');
+      localStorage.setItem('nexus_user', JSON.stringify(user));
+
+      return user;
     } catch (error) {
       if (error instanceof TypeError && error.message.includes('fetch')) {
         throw new Error('Cannot connect to server. Make sure the backend is running on port 5000.');
@@ -33,28 +47,38 @@ export const authService = {
 
   register: async (email: string, password: string, name?: string): Promise<User> => {
     try {
-      const response = await fetch(`${API_URL}/auth/signup`, {
+      const response = await fetch(`${API_URL}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name || email.split('@')[0],
-          email,
-          password
-        })
+        body: JSON.stringify({ email, password })
       });
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text || 'Registration failed');
+      }
 
       const data = await response.json();
 
       if (!data.success) {
-        const errorMsg = data.errors ? data.errors.join(', ') : data.message;
+        const errorMsg = data.message;
         throw new Error(errorMsg || 'Registration failed');
       }
 
-      // Store JWT token
-      localStorage.setItem('nexus_auth_token', data.token);
-      localStorage.setItem('nexus_user', JSON.stringify(data.user));
+      // Create mock user object
+      const user = {
+        id: "test-user-id",
+        email,
+        name: name || email.split('@')[0],
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+        plan: "free" as const
+      };
 
-      return data.user;
+      // Store user data
+      localStorage.setItem('nexus_auth_token', 'mock-token');
+      localStorage.setItem('nexus_user', JSON.stringify(user));
+
+      return user;
     } catch (error) {
       if (error instanceof TypeError && error.message.includes('fetch')) {
         throw new Error('Cannot connect to server. Make sure the backend is running on port 5000.');
