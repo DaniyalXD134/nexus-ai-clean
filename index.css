@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --bg: #0b0f19;
+  --text: #ffffff;
+  --card: #12172a;
+  --border: #1f2937;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* BUTTON CONTAINER FIX */
+.btn-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  /* Centered by default for landing */
+}
+
+/* BASE BUTTON */
+.btn-3d {
+  position: relative;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: all 0.25s ease;
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* 3D DEPTH LAYER */
+.btn-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateZ(-8px);
+  filter: blur(12px);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+/* HOVER + PRESS */
+.btn-3d:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.btn-3d:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* VARIANTS */
+.btn-3d.primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  box-shadow: 0 4px 0 #3730a3, 0 10px 20px rgba(79, 70, 229, 0.4);
+}
+
+.btn-3d.primary::after {
+  background: #4f46e5;
+}
+
+.btn-3d.primary:active {
+  box-shadow: 0 0 0 #3730a3, 0 5px 10px rgba(79, 70, 229, 0.4);
+}
+
+.btn-3d.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.btn-3d.secondary:active {
+  box-shadow: 0 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-3d.neon {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+.btn-3d.neon::after {
+  background: radial-gradient(circle, #a855f7, transparent);
+}
+
+.btn-3d.neon:hover {
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.9);
+}
