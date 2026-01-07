@@ -17,27 +17,30 @@ export const Auth: React.FC = () => {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:5000/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: email.trim(),
-          password: password.trim()
-        })
-      });
+      // Simulate network delay
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      const data = await res.json();
+      const userStr = localStorage.getItem("user");
+      let user = userStr ? JSON.parse(userStr) : null;
 
-      if (!res.ok) {
-        setError(data.message);
-        return;
+      if (user && user.email === email && user.password === password) {
+        // Login Success
+        // Ensure session is set (already in 'user' key)
+        // Make sure plan exists for legacy/partial data
+        if (!user.plan) {
+          user = { ...user, plan: 'free', name: user.name || user.email.split('@')[0], id: user.id || 'mock-id' };
+          localStorage.setItem("user", JSON.stringify(user));
+        }
+
+        // Force reload to update AuthContext
+        window.location.href = "/#/dashboard";
+        window.location.reload();
+      } else {
+        setError("Invalid email or password");
       }
 
-      // ✅ REDIRECT HERE
-      navigate("/dashboard");
-
     } catch (err) {
-      setError("Server error");
+      setError("Login failed");
     }
   }
 
@@ -45,28 +48,29 @@ export const Auth: React.FC = () => {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:5000/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          password: password.trim()
-        })
-      });
+      // Simulate network delay
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.message);
+      if (!email || !password) {
+        setError("Email and password are required");
         return;
       }
 
-      alert("Registered successfully");
+      // Save user to localStorage (Mock Backend)
+      const newUser = {
+        id: Date.now().toString(),
+        email,
+        name: email.split('@')[0],
+        plan: 'free',
+        avatar: '',
+        password // Storing password locally is not secure but fine for this mock
+      };
+      localStorage.setItem("user", JSON.stringify(newUser));
+
+      alert("Registered successfully! You can now login.");
       setIsLogin(true);
     } catch (err) {
-      setError("Server error");
+      setError("Registration failed");
     }
   }
 

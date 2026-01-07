@@ -34,7 +34,7 @@ export const authService = {
 
       // Store user data
       localStorage.setItem('nexus_auth_token', 'mock-token');
-      localStorage.setItem('nexus_user', JSON.stringify(user));
+      localStorage.setItem('user', JSON.stringify(user));
 
       return user;
     } catch (error) {
@@ -76,7 +76,7 @@ export const authService = {
 
       // Store user data
       localStorage.setItem('nexus_auth_token', 'mock-token');
-      localStorage.setItem('nexus_user', JSON.stringify(user));
+      localStorage.setItem('user', JSON.stringify(user));
 
       return user;
     } catch (error) {
@@ -89,7 +89,7 @@ export const authService = {
 
   logout: async (): Promise<void> => {
     localStorage.removeItem('nexus_auth_token');
-    localStorage.removeItem('nexus_user');
+    localStorage.removeItem('user');
   },
 
   updateProfile: async (data: Partial<User> & { password?: string }): Promise<User> => {
@@ -127,10 +127,10 @@ export const authService = {
   },
 
   getCurrentUser: (): User | null => {
-    const userStr = localStorage.getItem('nexus_user');
+    const userStr = localStorage.getItem('user');
     const token = localStorage.getItem('nexus_auth_token');
 
-    if (!userStr || !token) {
+    if (!userStr) {
       return null;
     }
 

@@ -14,12 +14,7 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           secure: false
         },
-        '/api/image': {
-          target: 'http://localhost:5002',
-          changeOrigin: true,
-          secure: false,
-          rewrite: (path) => path.replace(/^\/api\/image/, '')
-        }
+
       }
     },
     plugins: [react()],

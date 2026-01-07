@@ -1,7 +1,7 @@
 import React from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from "./context/auth-context";
 import { Landing } from './pages/Landing';
 import { Auth } from './pages/Auth';
 import { DashboardLayout } from './components/Layout/DashboardLayout';
@@ -16,10 +16,10 @@ import { Settings } from './pages/Settings';
 
 // --- Protected Route Wrapper ---
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, loading } = useAuth();
 
-  if (isLoading) return <div className="min-h-screen bg-background flex items-center justify-center text-white">Loading NexusAI...</div>;
-  if (!isAuthenticated) return <Navigate to="/auth" />;
+  if (loading) return <div className="min-h-screen bg-background flex items-center justify-center text-white">Loading NexusAI...</div>;
+  if (!user) return <Navigate to="/auth" />;
 
   return (
     <DashboardLayout>
@@ -52,11 +52,9 @@ const AnimatedRoutes: React.FC = () => {
 // --- App Component ---
 const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <HashRouter>
-        <AnimatedRoutes />
-      </HashRouter>
-    </AuthProvider>
+    <HashRouter>
+      <AnimatedRoutes />
+    </HashRouter>
   );
 };
 

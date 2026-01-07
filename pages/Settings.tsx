@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { useAuth } from '../context/AuthContext';
+import { AuthProvider } from "./context/auth-context";
 import { useNavigate } from 'react-router-dom';
 import { User as UserIcon, Shield, CreditCard, Bell, X, Camera } from 'lucide-react';
 
