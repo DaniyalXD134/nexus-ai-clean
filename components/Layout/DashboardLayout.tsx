@@ -1,5 +1,5 @@
 import React from "react";
-import { useAuth } from "../../context/AuthContext";
+import { AuthProvider } from "../../context/auth-context";
 
 export function DashboardLayout({
   children,
