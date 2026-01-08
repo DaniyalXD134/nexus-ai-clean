@@ -1,21 +1,14 @@
 import React from "react";
-import { AuthProvider } from "../../context/auth-context";
+import { useAuth } from "../../context/AuthContext";
 
 export function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
 
   // ✅ Jab tak auth load ho rahi ho, kuch render mat karo
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-white">
-        Loading...
-      </div>
-    );
-  }
 
   // ✅ Agar user hi nahi hai (login failed / logout)
   if (!user) {

@@ -1,60 +1,83 @@
 import { useState } from "react";
 
-export function ImageGen() {
+export default function ImageGenerator() {
     const [prompt, setPrompt] = useState("");
     const [image, setImage] = useState("");
     const [loading, setLoading] = useState(false);
 
     const generateImage = async () => {
         if (!prompt) return;
-
         setLoading(true);
-        const res = await fetch(
-            "https://backend.buildpicoapps.com/aero/run/image-generation-api?pk=v1-Z0FBQUFBQnBYczZMV1ZKQnFTSll0a1hfelo1VVA0RjFaRGh4NHl0cnp6WDFXVUFMRUVlbGFESXE1Mk11XzNDdVd0d1ZibE1RZTBRWXZuUnNubmNmNXlabG9ELVVjYng0VTR5MUlGWW84amhRbFd3d3l6VVhXd1U9",
-            {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ prompt }),
-            }
-        );
 
-        const data = await res.json();
-        setImage(data.imageUrl);
-        setLoading(false);
+        try {
+            const res = await fetch(
+                "https://backend.buildpicoapps.com/aero/run/image-generation-api?pk=v1-Z0FBQUFBQnBYczZMV1ZKQnFTSll0a1hfelo1VVA0RjFaRGh4NHl0cnp6WDFXVUFMRUVlbGFESXE1Mk11XzNDdVd0d1ZibE1RZTBRWXZuUnNubmNmNXlabG9ELVVjYng0VTR5MUlGWW84amhRbFd3d3l6VVhXd1U9",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ prompt })
+                }
+            );
+
+            const data = await res.json();
+            setImage(data.imageUrl);
+        } catch (error) {
+            console.error("Image generation failed:", error);
+            alert("Failed to generate image.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const downloadImage = async () => {
+        if (!image) return;
+        try {
+            const response = await fetch(image);
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "nexusai-image.png";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            window.URL.revokeObjectURL(url);
+        } catch (e) {
+            console.error("Download failed:", e);
+        }
     };
 
     return (
-        <div className="min-h-screen flex justify-center items-start pt-12 bg-[#0b0f1a]">
-            <div className="w-full max-w-xl bg-[#12182a] rounded-xl p-6 shadow-lg">
-                <h2 className="text-white text-xl font-semibold mb-4">
-                    Image Generator
-                </h2>
+        <div className="image-wrapper">
+            <input
+                className="image-input"
+                placeholder="Describe the image..."
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+            />
 
-                <input
-                    value={prompt}
-                    onChange={(e) => setPrompt(e.target.value)}
-                    placeholder="Describe your image..."
-                    className="w-full p-3 rounded-md bg-[#1c233a] text-white outline-none mb-4"
-                />
+            <button
+                className="image-btn"
+                onClick={generateImage}
+                disabled={loading}
+            >
+                {loading ? "Generating..." : "Generate Image"}
+            </button>
 
-                <button
-                    onClick={generateImage}
-                    disabled={loading}
-                    className="w-full bg-indigo-600 hover:bg-indigo-700 transition text-white py-2 rounded-md"
-                >
-                    {loading ? "Generating..." : "Generate Image"}
-                </button>
-
-                {image && (
-                    <div className="mt-6 flex justify-center">
-                        <img
-                            src={image}
-                            alt="Generated"
-                            className="rounded-lg max-w-full max-h-[400px] object-contain border border-[#2a3358]"
-                        />
-                    </div>
-                )}
+            <div className="image-preview">
+                {image && <img src={image} alt="Generated" />}
             </div>
+
+            {image && (
+                <button
+                    onClick={downloadImage}
+                    className="mt-4 text-sm text-slate-400 hover:text-white underline"
+                >
+                    Download Image
+                </button>
+            )}
         </div>
     );
 }

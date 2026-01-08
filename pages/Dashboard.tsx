@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { TrendingUp, Users, Video, Eye, Youtube, MessageSquare, Image as ImageIcon, ArrowRight, Search, Download } from 'lucide-react';
 import { Card } from '../components/ui/Card';
 import { Background3D } from '../components/ui/Background3D';
-import { AuthProvider } from "./context/auth-context";
+import { useAuth } from "../context/AuthContext";
 import { historyService } from '../services/historyService';
 import { HistoryItem } from '../types';
 
