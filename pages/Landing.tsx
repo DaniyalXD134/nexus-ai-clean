@@ -32,48 +32,57 @@ export const Landing: React.FC = () => {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-20 pb-32 px-6 text-center">
-        <div
-          className="max-w-4xl mx-auto space-y-8"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-primary">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            v2.0 Now Available
-          </div>
+      <section className="relative z-10 pt-10 pb-20 px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
 
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1]">
-            The <span className="gradient-text">All-in-One</span> AI Platform<br /> for Creators & Marketers
-          </h1>
+          {/* Content */}
+          <div className="space-y-8 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-primary mx-auto lg:mx-0">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              </span>
+              v2.0 Now Available
+            </div>
 
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Generate viral YouTube titles, SEO-optimized descriptions, and high-CTR thumbnail concepts in seconds.
-            Stop guessing, start growing.
-          </p>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1]">
+              The <span className="gradient-text">All-in-One</span> AI Platform<br /> for Creators
+            </h1>
 
-          <div className="btn-group pt-4">
-            <Link to="/auth">
-              <button className="btn-3d primary flex items-center gap-2">
-                Start Creating Free <ArrowRight className="w-5 h-5" />
+            <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Generate viral YouTube titles, SEO-optimized descriptions, and high-CTR thumbnail concepts in seconds.
+              Stop guessing, start growing.
+            </p>
+
+            <div className="btn-group pt-4 justify-center lg:justify-start">
+              <Link to="/auth">
+                <button className="btn-3d primary flex items-center gap-2">
+                  Start Creating Free <ArrowRight className="w-5 h-5" />
+                </button>
+              </Link>
+              <button className="btn-3d secondary" onClick={scrollToFeatures}>
+                View Tools
               </button>
-            </Link>
-            <button className="btn-3d secondary" onClick={scrollToFeatures}>
-              View Tools
-            </button>
-            <Link to="/auth">
-              <button className="btn-3d neon">Get Started</button>
-            </Link>
+            </div>
+
+            <div className="pt-8 flex justify-center lg:justify-start gap-8 text-slate-500 grayscale opacity-70 hover:opacity-100 transition-opacity">
+              {/* Mock Logos */}
+              <div className="font-bold text-xl">ACME Corp</div>
+              <div className="font-bold text-xl">Starlight</div>
+              <div className="font-bold text-xl">Visionary</div>
+            </div>
           </div>
 
-          <div className="pt-12 flex justify-center gap-8 text-slate-500 grayscale opacity-70 hover:opacity-100 transition-opacity">
-            {/* Mock Logos */}
-            <div className="font-bold text-xl">ACME Corp</div>
-            <div className="font-bold text-xl">Starlight</div>
-            <div className="font-bold text-xl">Visionary</div>
-            <div className="font-bold text-xl">GlobalTech</div>
+          {/* Hero Image */}
+          <div className="relative hidden lg:block">
+            <div className="absolute inset-0 bg-gradient-to-tr from-purple-600/20 to-cyan-400/20 rounded-2xl blur-2xl transform rotate-3 scale-105" />
+            <img
+              src="/hero_woman.png"
+              alt="Futuristic Content Creator"
+              className="relative rounded-2xl border border-white/10 shadow-2xl w-full object-cover transform transition-transform hover:scale-[1.02] duration-500"
+            />
           </div>
+
         </div>
       </section>
 

@@ -52,3 +52,12 @@ export interface HistoryItem {
   data: any;
   timestamp: number;
 }
+
+export interface VideoDetails {
+  title: string;
+  description: string;
+  thumbnailUrl: string;
+  tags: string[];
+  hashtags?: string[];
+  sources?: { title: string; uri: string }[];
+}
